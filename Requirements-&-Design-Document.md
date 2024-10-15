@@ -44,12 +44,21 @@ The software product will run as part of the existing IE Bank infrastructure. It
 9. Total test coverage must be over 75%.
 10. The UAT environment must mimic the production environment configuration.
 11. The backend API must be integrated with a database to store account information.
-12. The system must display a confirmation message after successfully creating a new account.
 13. The system must handle errors gracefully and provide appropriate user feedback.
-14. The system must provide basic account search functionality.
 15. The backend API must return responses in JSON format.
 16. The system must support integration with Azure for deployment and monitoring.
 17. The country field must be given in the ISO 3166 standard, otherwise will not be accepted
+```mermaid
+sequenceDiagram
+    participant User
+    participant HomePage
+    participant Router
+
+    User->>HomePage: Click "View Accounts"
+    HomePage->>Router: goToAccounts()
+    Router->>User: Navigate to /accounts
+```
+
 
 ### Non-functional requirements
 
@@ -92,6 +101,8 @@ The software product will run as part of the existing IE Bank infrastructure. It
 1. The system must provide clear logging to assist with debugging.
 4. The UAT environment must mirror the production environment for accurate support.
 5. System maintenance must be documented and communicated to relevant personnel.
+
+
 
 ## Software modelling
 
@@ -144,7 +155,6 @@ The Entity Relationship Diagram (ERD) for the bank account management system is 
 
 - **User**: Represents the user interacting with the system.
 - **Account**: Represents a bank account with details such as account number, balance, currency, country, status, and creation date.
-  &#x20;
 
 Relationships:
 
@@ -169,10 +179,12 @@ graph TD
 
 ![Untitled Diagram drawio](https://github.com/user-attachments/assets/3973e967-bf41-4e9f-bc7e-9307bf5bade4)
 
-
+From this we can further note the details of the SDLC and how branches should be deployed in accordance to rules to be specified in the deployment workflows. In which, the development environment should be deployed when merging into the `dev` branch and the UAT should be deployed when any updates are done to the `main` branch via pull request. These workflows should also be triggered manually.
 
 ### GUI mockups
 A simple mockup such as this one serves as an intuitive guide for what the accounts page should look like. In addition to this a welcome page mockup is added.
+
+
 ![Untitled Diagram drawio(1)](https://github.com/user-attachments/assets/e3588fe2-f7d7-4a21-ae65-e15034b1dd04)
 
 ![Screenshot 2024-10-15 at 13-20-55 Welcome to Our Financial Services](https://github.com/user-attachments/assets/2ee98226-3002-4418-933f-fa5f0376ba7c)
@@ -195,6 +207,6 @@ The release strategy for the application includes deploying code and infrastruct
 ### Test plan
 
 - **Testing Approach**: The entire system will be tested by grouping major software features and writing unit tests for each component. Functional tests will be used to verify that the backend API works as expected.
-- **Tests to be Performed**: Testing will include unit tests for backend logic, functional tests to verify account creation and validation, and integration tests to confirm that all components work seamlessly together.
+- **Tests to be Performed**: Testing will include unit tests for backend logic, functional tests to verify account creation and validation, and integration tests to confirm that all components work seamlessly together. All routes in the backend should be tested under functional testing paradigms. As mentioned a test coverage of the global backend project should be at least 75%, accounting for files for which coverage is counted but cannot be tested directly.
 
 Given the limited time and resources available for testing in this assignment, the focus will be on the backend API. Unit tests and functional tests must be created for the new account management features, including the addition of the country field.
