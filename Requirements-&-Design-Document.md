@@ -57,6 +57,7 @@ The software product will run as part of the existing IE Bank infrastructure. It
 
 1. Data entered by users must be encrypted in transit using HTTPS.
 2. The system must use a secure database to store account information.
+1. Branch Protection must be setup adequately in order to prevent malicious actors from adding unwanted code.
 
 #### Availability and reliability
 
@@ -84,14 +85,11 @@ The software product will run as part of the existing IE Bank infrastructure. It
 1. The project must use existing cloud infrastructure to minimize costs.
 2. Usage of Azure resources must be monitored to avoid unexpected charges.
 3. The system must be designed for cost-effective scaling in the future.
-4. Monthly budget reviews must be conducted to ensure financial control.
 5. Development tools must be chosen based on their cost-efficiency.
 
 #### System maintenance and support
 
 1. The system must provide clear logging to assist with debugging.
-2. Azure Monitor must be used to track system health.
-3. Application Insights must be integrated for monitoring.
 4. The UAT environment must mirror the production environment for accurate support.
 5. System maintenance must be documented and communicated to relevant personnel.
 
